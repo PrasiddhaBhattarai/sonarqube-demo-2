@@ -139,7 +139,7 @@ jobs:
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
-          command: monitor
+          # command: monitor
           image: ${{ matrix.image }}:latest
           args: --file=${{ matrix.dockerfile }} --exclude-app-vulns
           # dockerfile needs to be referenced to generate .sarif file, this also auto generates .sarif file
