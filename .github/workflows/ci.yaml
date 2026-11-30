@@ -139,16 +139,16 @@ jobs:
         env:
           SNYK_TOKEN: ${{ secrets.SNYK_TOKEN }}
         with:
-          # command: monitor
+          command: monitor
           image: ${{ matrix.image }}:latest
-          args: --file=${{ matrix.dockerfile }} --exclude-app-vulns
+          args: --file=${{ matrix.dockerfile }} --exclude-app-vulns --project-name=${{ matrix.image }} --sarif-file-output=snyk-${{ matrix.name }}.sarif
           # dockerfile needs to be referenced to generate .sarif file, this also auto generates .sarif file
           # --exclude-app-vulns: skips app dependencies in the image as its included in above security job scan (e.g. node_modules, npm), but it scans base image
 
       - name: Upload ${{ matrix.name }} SARIF
         uses: github/codeql-action/upload-sarif@v4
         with:
-          sarif_file: snyk.sarif
+          sarif_file: snyk-${{ matrix.name }}.sarif
           category: snyk-container-${{ matrix.name }}
 
   deploy:
