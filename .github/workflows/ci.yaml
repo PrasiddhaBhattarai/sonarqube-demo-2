@@ -141,15 +141,16 @@ jobs:
         with:
           command: monitor
           image: ${{ matrix.image }}:latest
-          args: --file=${{ matrix.dockerfile }} --exclude-app-vulns --project-name=${{ matrix.image }} --sarif-file-output=snyk-${{ matrix.name }}.sarif
+          args: --file=${{ matrix.dockerfile }} --exclude-app-vulns --project-name=${{ matrix.image }} 
           # dockerfile needs to be referenced to generate .sarif file, this also auto generates .sarif file
+          #     monitor didn't create .sarif file  
           # --exclude-app-vulns: skips app dependencies in the image as its included in above security job scan (e.g. node_modules, npm), but it scans base image
 
-      - name: Upload ${{ matrix.name }} SARIF
-        uses: github/codeql-action/upload-sarif@v4
-        with:
-          sarif_file: snyk-${{ matrix.name }}.sarif
-          category: snyk-container-${{ matrix.name }}
+      # - name: Upload ${{ matrix.name }} SARIF
+      #   uses: github/codeql-action/upload-sarif@v4
+      #   with:
+      #     sarif_file: snyk-${{ matrix.name }}.sarif
+      #     category: snyk-container-${{ matrix.name }}
 
   deploy:
     needs: build-docker-images
