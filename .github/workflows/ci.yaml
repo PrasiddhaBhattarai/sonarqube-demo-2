@@ -141,7 +141,8 @@ jobs:
         with:
           command: monitor
           image: ${{ matrix.image }}:latest
-          args: --file=${{ matrix.dockerfile }} --exclude-app-vulns --project-name=${{ matrix.image }} 
+          args: --file=${{ matrix.dockerfile }} --project-name=${{ matrix.image }}
+          # args: --file=${{ matrix.dockerfile }} --exclude-app-vulns --project-name=${{ matrix.image }} 
           # dockerfile needs to be referenced to generate .sarif file, this also auto generates .sarif file
           #     monitor didn't create .sarif file  
           # --exclude-app-vulns: skips app dependencies in the image as its included in above security job scan (e.g. node_modules, npm), but it scans base image
